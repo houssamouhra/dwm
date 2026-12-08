@@ -131,6 +131,11 @@ static const Key keys[] = {
 	{ MODKEY,			XK_w,      killclient,     {0} },
 	{ MODKEY,			XK_f,      togglefullscr,  {0} },
 	{ MODKEY,			XK_c,	   spawn,	   SHCMD("clipmenu -vi -i -l 15") },
+	{ MODKEY,			XK_p,	   spawn,	   {.v = (const char*[]){ "passmenu", NULL } } }, 
+	{ MODKEY,			XK_grave,  spawn,	   {.v = (const char*[]){ "dmenuunicode", NULL } } },
+	{ MODKEY|ShiftMask,		XK_n,      spawn,          SHCMD(TERMINAL " -e newsboat ; pkill -RTMIN+6 dwmblocks") },
+	{ MODKEY,			XK_BackSpace,  spawn,      {.v = (const char*[]){ "sysact", NULL } } },
+	{ MODKEY|ShiftMask,		XK_BackSpace,  spawn,      {.v = (const char*[]){ "sysact", NULL } } },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
 	{ MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
@@ -143,7 +148,7 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_t,      setlayout,      {.v = &layouts[0]} },
 	{ MODKEY|ShiftMask,             XK_f,      setlayout,      {.v = &layouts[1]} },
 	{ MODKEY,                       XK_m,      setlayout,      {.v = &layouts[2]} },
-	{ MODKEY,                       XK_p,	   setlayout,      {0} },
+	{ MODKEY,                       XK_n,	   setlayout,      {0} },
 	{ MODKEY|ShiftMask,             XK_space,  togglefloating, {0} },
 	{ MODKEY,                       XK_0,      view,           {.ui = ~0 } },
 	{ MODKEY|ShiftMask,             XK_0,      tag,            {.ui = ~0 } },
@@ -160,8 +165,9 @@ static const Key keys[] = {
 	TAGKEYS(                        XK_7,                      6)
 	TAGKEYS(                        XK_8,                      7)
 	TAGKEYS(                        XK_9,                      8)
-	{ MODKEY|ControlMask|ShiftMask, XK_q,	     quit,	   {.i = 1} }, /* restart dwm */
-	{ MODKEY|ShiftMask,             XK_BackSpace,quit,         {.i = 0} }, /* quit dwm */
+	{ MODKEY,			XK_F3,         spawn,                  {.v = (const char*[]){ "displayselect", NULL } } },
+	{ MODKEY,			XK_F9,         spawn,                  {.v = (const char*[]){ "mounter", NULL } } },
+	{ MODKEY,			XK_F10,        spawn,                  {.v = (const char*[]){ "unmounter", NULL } } },
 
 	/* gaps */
 	{ MODKEY,                       XK_equal,  incrgaps,       {.i = +1 } },
