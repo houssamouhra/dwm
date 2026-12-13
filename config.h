@@ -100,7 +100,6 @@ static const char *dmenucmd[] = {
 
 /* commands */
 static const char *termcmd[]  = { TERMINAL, NULL };
-static const char *lfcmd[]  = { TERMINAL, "-e", "lfub", NULL };
 
 /* statusbar scripts */
 /* Volume */
@@ -115,19 +114,12 @@ static const char *mictoggle[] = { "sb-mic", "toggle", NULL };
 static const char *brightup[]   = { "sb-brightness", "up", NULL };
 static const char *brightdown[] = { "sb-brightness", "down", NULL };
 
-/* Lock screen */
-static const char *lockcmd[] = { "slock", NULL };
-
-/* Screenshot */
-static const char *shot_region[]  = { "screenshot", "region",  NULL };
-static const char *shot_window[]  = { "screenshot", "window",  NULL };
-static const char *shot_monitor[] = { "screenshot", "monitor", NULL };
-
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
 	{ MODKEY,                       XK_space,  spawn,	   {.v = dmenucmd } },
 	{ MODKEY,			XK_q,	   spawn,          {.v = termcmd } },
-	{ MODKEY,			XK_e,	   spawn,          {.v = lfcmd } },
+	{ MODKEY,			XK_r,      spawn,          {.v = (const char*[]){ TERMINAL, "-e", "lfub", NULL } } },
+	{ MODKEY,			XK_e,      spawn,          SHCMD(TERMINAL " -e neomutt ; pkill -RTMIN+12 dwmblocks") },
 	{ MODKEY,			XK_w,      killclient,     {0} },
 	{ MODKEY,			XK_f,      togglefullscr,  {0} },
 	{ MODKEY,			XK_c,	   spawn,	   SHCMD("clipmenu -vi -i -l 15") },
@@ -166,6 +158,7 @@ static const Key keys[] = {
 	TAGKEYS(                        XK_8,                      7)
 	TAGKEYS(                        XK_9,                      8)
 	{ MODKEY,			XK_F3,         spawn,                  {.v = (const char*[]){ "displayselect", NULL } } },
+	{ MODKEY,			XK_F7,         spawn,                  {.v = (const char*[]){ "td-toggle", NULL } } },
 	{ MODKEY,			XK_F9,         spawn,                  {.v = (const char*[]){ "mounter", NULL } } },
 	{ MODKEY,			XK_F10,        spawn,                  {.v = (const char*[]){ "unmounter", NULL } } },
 
@@ -174,9 +167,6 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_minus,  incrgaps,       {.i = -1 } },
 	{ MODKEY,                       XK_g,      togglegaps,     {0} },
 	{ MODKEY|ShiftMask,             XK_g,      defaultgaps,    {0} },
-
-	/* lock */
-	{ MODKEY,			XK_x,			 spawn, {.v = lockcmd} },
 
 	/* statusbar */
 	{ 0,				XF86XK_AudioRaiseVolume, spawn, {.v = volup} },
@@ -187,9 +177,7 @@ static const Key keys[] = {
 	{ 0,				XF86XK_MonBrightnessDown,spawn, {.v = brightdown} },
 
 	/* screenshot */
-	{ 0,				XK_Print,  spawn,	   {.v = shot_monitor } },
-	{ ShiftMask,			XK_Print,  spawn,	   {.v = shot_region  } },
-	{ MODKEY,			XK_Print,  spawn,	   {.v = shot_window  } },
+	{ ShiftMask,			XK_Print,      spawn,                  {.v = (const char*[]){ "maimpick", NULL } } },
 };
 
 /* button definitions */
